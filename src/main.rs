@@ -22,8 +22,11 @@ fn main() -> anyhow::Result<()> {
     let input = cli_instance.input_file.as_ref().expect("input file required");
     let output = cli_instance.output_file.as_ref().expect("output file required");
 
-    engine::run_compression(algorithm, input,std::path::Path::new(output), cli_instance.operation)?;
+    let level = cli_instance.level;
 
+    engine::run_compression_stream(algorithm, input,std::path::Path::new(output),
+                                    (cli_instance.compress,cli_instance.decompress,
+                                        cli_instance.transform), level)?;
     Ok(())
     
     
